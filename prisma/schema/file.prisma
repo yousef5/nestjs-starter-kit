@@ -1,0 +1,18 @@
+model File {
+  id           String   @id @default(uuid())
+  filename     String
+  originalName String
+  mimeType     String
+  size         Int
+  path         String
+  url          String
+  uploadedById String
+  uploadedBy   User     @relation(fields: [uploadedById], references: [id], onDelete: Cascade)
+  entityType   String?
+  entityId     String?
+  createdAt    DateTime @default(now())
+
+  @@index([uploadedById])
+  @@index([entityType, entityId])
+  @@map("files")
+}
